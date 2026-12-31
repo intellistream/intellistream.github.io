@@ -87,11 +87,13 @@ const destinations = [
       </h2>
       <div class="group-overview">
         <div>
-          <p>The group studies large language model inference at the <a href="https://grid.hust.edu.cn/sysgk/zzjg.htm">Cluster and Grid Computing Lab (CGCL)</a> in the School of Computer Science and Technology, Huazhong University of Science and Technology.</p>
+          <a class="portal-button primary" href="https://me.sage.org.ai/llm-inference/en/" hreflang="en">LLM inference systems <span aria-hidden="true">↗</span></a>
+          <p>The research group studies large language model inference at Huazhong University of Science and Technology in Wuhan, China. It is based in the <a href="https://grid.hust.edu.cn/sysgk/zzjg.htm">Cluster and Grid Computing Lab (CGCL)</a> within the School of Computer Science and Technology.</p>
           <p>When the KV cache fills up, <a href="https://github.com/CGCL-codes/BidKV">BidKV</a> weighs how much space each request would free against the cost of pausing it. The <a href="https://github.com/Li-changwu/LatchMoE-GPU">GPU version of LatchMoE</a> loads expert weights on demand while keeping CUDA graphs reusable.</p>
           <p>The group develops <a href="https://gennova.sage.org.ai/">GenNova</a>, an inference engine for Ascend processors, and contributes to <a class="runtime-link" href="https://vllm-hust.sage.org.ai/">vLLM-HUST</a>.</p>
         </div>
         <div lang="zh-CN">
+          <a class="portal-button primary" href="https://me.sage.org.ai/llm-inference/" hreflang="zh-CN">大模型推理系统专题 <span aria-hidden="true">↗</span></a>
           <p><a href="https://me.sage.org.ai/team.html"><span itemprop="alternateName">华中科技大学计算机科学与技术学院张书豪课题组</span></a>依托<a href="https://grid.hust.edu.cn/sysgk/zzjg.htm">集群与网格计算湖北省重点实验室（CGCL）</a>，研究大模型推理系统。</p>
           <p>KV 缓存不足时，<a href="https://github.com/CGCL-codes/BidKV">BidKV</a> 权衡可释放的空间与中断代价，决定先暂停哪个请求。<a href="https://github.com/Li-changwu/LatchMoE-GPU">LatchMoE 的 GPU 版</a>按需加载专家权重，同时保留 CUDA 图重放能力。</p>
           <p>课题组面向昇腾处理器研发 <a href="https://gennova.sage.org.ai/">GenNova</a> 推理引擎，并参与 <a class="runtime-link" href="https://vllm-hust.sage.org.ai/">vLLM-HUST</a> 的开发与维护。</p>
@@ -193,12 +195,13 @@ const destinations = [
     font-size: 17px;
     line-height: 1.65;
   }
+  .group-overview .portal-button { margin-bottom: 20px; line-height: 1.35; }
   .group-overview p { margin: 0; }
   .group-overview [lang="zh-CN"] { line-height: 1.85; text-wrap: balance; }
   .group-overview p + p { margin-top: 1em; }
-  .group-overview a { color: var(--eco-white); text-decoration: underline; text-underline-offset: .2em; }
+  .group-overview p a { color: var(--eco-white); text-decoration: underline; text-underline-offset: .2em; }
   .group-overview .runtime-link { white-space: nowrap; }
-  .inference-group a:is(:hover, :focus-visible) { color: var(--eco-accent); }
+  .inference-group a:not(.portal-button):is(:hover, :focus-visible) { color: var(--eco-accent); }
   @media (max-width: 800px) {
     .group-overview { grid-template-columns: 1fr; font-size: 16px; }
   }
