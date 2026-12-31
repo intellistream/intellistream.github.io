@@ -21,8 +21,9 @@ const destinations = [
 
 <Base
   title="IntelliStream | Research Incubator"
-  description="IntelliStream incubates cross-layer systems research and graduates mature projects to RIDE Lab, DataSys, and vLLM-HUST."
-  image="/images/ecosystem-infrastructure.png"
+  description="IntelliStream incubates systems research and graduates projects to RIDE Lab, DataSys and vLLM-HUST. Explore LLM inference research by the Shuhao Zhang Research Group at HUST."
+  canonical="https://lab.sage.org.ai/"
+  image="images/ecosystem-infrastructure.png"
 >
   <script is:inline>document.body.classList.add("ecosystem-home");</script>
   <div class="incubator-home">
@@ -76,6 +77,26 @@ const destinations = [
       <span data-code="02">Inference-state management</span>
       <span data-code="03">Hardware-aware inference</span>
       <span data-code="04">Open systems research</span>
+    </section>
+
+    <section class="portal-section portal-dark inference-group" id="hust" aria-labelledby="hust-title"
+      itemscope itemtype="https://schema.org/ResearchOrganization" itemid="https://me.sage.org.ai/team.html#research-group">
+      <p class="portal-eyebrow">LLM inference / <span lang="zh-CN">大模型推理</span></p>
+      <h2 id="hust-title">
+        <a href="https://me.sage.org.ai/team.html" itemprop="url"><span itemprop="name">Shuhao Zhang Research Group</span>, HUST <span aria-hidden="true">↗</span></a>
+      </h2>
+      <div class="group-overview">
+        <div>
+          <p>The group studies large language model inference at the <a href="https://grid.hust.edu.cn/sysgk/zzjg.htm">Cluster and Grid Computing Lab (CGCL)</a> in the School of Computer Science and Technology, Huazhong University of Science and Technology.</p>
+          <p>When the KV cache fills up, <a href="https://github.com/CGCL-codes/BidKV">BidKV</a> weighs how much space each request would free against the cost of pausing it. The <a href="https://github.com/Li-changwu/LatchMoE-GPU">GPU version of LatchMoE</a> loads expert weights on demand while keeping CUDA graphs reusable.</p>
+          <p>The group develops <a href="https://gennova.sage.org.ai/">GenNova</a>, an inference engine for Ascend processors, and contributes to <a class="runtime-link" href="https://vllm-hust.sage.org.ai/">vLLM-HUST</a>.</p>
+        </div>
+        <div lang="zh-CN">
+          <p><a href="https://me.sage.org.ai/team.html"><span itemprop="alternateName">华中科技大学计算机科学与技术学院张书豪课题组</span></a>依托<a href="https://grid.hust.edu.cn/sysgk/zzjg.htm">集群与网格计算湖北省重点实验室（CGCL）</a>，研究大模型推理系统。</p>
+          <p>KV 缓存不足时，<a href="https://github.com/CGCL-codes/BidKV">BidKV</a> 权衡可释放的空间与中断代价，决定先暂停哪个请求。<a href="https://github.com/Li-changwu/LatchMoE-GPU">LatchMoE 的 GPU 版</a>按需加载专家权重，同时保留 CUDA 图重放能力。</p>
+          <p>课题组面向昇腾处理器研发 <a href="https://gennova.sage.org.ai/">GenNova</a> 推理引擎，并参与 <a class="runtime-link" href="https://vllm-hust.sage.org.ai/">vLLM-HUST</a> 的开发与维护。</p>
+        </div>
+      </div>
     </section>
 
     <section class="portal-section portal-dark" id="pipeline">
@@ -150,3 +171,35 @@ const destinations = [
     </section>
   </div>
 </Base>
+
+<style>
+  .inference-group {
+    padding-block: clamp(48px, 5vw, 80px);
+    border-bottom: 1px solid var(--eco-dark-line);
+  }
+  .inference-group h2 {
+    margin: 0 0 28px;
+    font-size: clamp(32px, 4vw, 60px);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  .inference-group h2 a { color: var(--eco-white); }
+  .inference-group h2 span[aria-hidden] { color: var(--eco-accent); }
+  .group-overview {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(28px, 5vw, 84px);
+    color: #c4d0cf;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  .group-overview p { margin: 0; }
+  .group-overview [lang="zh-CN"] { line-height: 1.85; text-wrap: balance; }
+  .group-overview p + p { margin-top: 1em; }
+  .group-overview a { color: var(--eco-white); text-decoration: underline; text-underline-offset: .2em; }
+  .group-overview .runtime-link { white-space: nowrap; }
+  .inference-group a:is(:hover, :focus-visible) { color: var(--eco-accent); }
+  @media (max-width: 800px) {
+    .group-overview { grid-template-columns: 1fr; font-size: 16px; }
+  }
+</style>
