@@ -21,7 +21,7 @@ body { letter-spacing: 0; }
 .lab-brand > span { width: 34px; height: 34px; display: grid; place-items: center; color: var(--eco-ink); background: var(--eco-accent); border-radius: 4px; font-weight: 850; }
 .lab-brand strong { font-size: 16px; }
 .lab-brand small { margin-left: 8px; padding-left: 18px; color: #aebdbc; border-left: 1px solid rgba(255,255,255,.25); font-size: 12px; }
-.lab-links { display: flex; align-items: center; gap: 26px; }
+.lab-links { display: flex; align-items: center; gap: 26px; color: var(--eco-white); white-space: nowrap; }
 .lab-links a { color: inherit; font-size: 13px; font-weight: 700; text-decoration: none; }
 .lab-links a:hover { color: var(--eco-accent); }
 .lab-nav-action { padding: 9px 12px; border: 1px solid rgba(255,255,255,.35); border-radius: 4px; }
@@ -140,6 +140,9 @@ body { letter-spacing: 0; }
 .member-bio { margin: 18px 0; color: var(--eco-muted); font-size: 13px; }.member-meta { margin-top: auto; display: flex; align-items: end; justify-content: space-between; gap: 14px; color: var(--eco-muted); font-size: 11px; }
 .member-meta a { color: var(--eco-ink); font-weight: 800; text-decoration: none; }.member-meta a:hover { color: #8b6100; }.member-empty { padding: 30px; border: 1px solid var(--eco-line); color: var(--eco-muted); background: var(--eco-white); }
 
+@media (min-width: 1000px) and (max-width: 1160px) {
+  .lab-brand small { display: none; }
+}
 @media (max-width: 1000px) {
   .lab-links { display: none; }
   .lab-header { min-height: 120px; }
@@ -147,7 +150,7 @@ body { letter-spacing: 0; }
     min-height: 48px;
     padding: 0 4vw;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     color: #aebdbc;
     background: rgba(7,11,12,.94);
     border-top: 1px solid rgba(255,255,255,.12);
@@ -179,10 +182,11 @@ body { letter-spacing: 0; }
   .member-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 680px) {
-  .lab-header { min-height: 112px; }
+  .lab-header { min-height: 160px; }
+  .lab-mobile-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .lab-nav { min-height: 64px; }
   .lab-brand small { display: none; }
-  .portal-hero { min-height: 840px; padding-top: 160px; }
+  .portal-hero { min-height: 840px; padding-top: 208px; }
   .portal-hero-visual { left: 23%; opacity: .55; }
   .portal-hero-shade { background: rgba(7,11,12,.72); }
   .incubator-home h1 { font-size: 58px; overflow-wrap: anywhere; }
